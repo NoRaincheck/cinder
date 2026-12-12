@@ -13,7 +13,6 @@ seen_alabaster_possessed: false
 seen_alabaster_heart: false
 seen_alabaster_exorcise: false
 seen_alabaster_freed: false
-seen_alabaster_sundering: false
 --
 It is the bitterest night you can remember since the dwarrows last marched against men. The sky is too cold, the village too still. There is smoke in the air but no voices from the doorways. The Queen's light burns in the tower window behind you. She is watching, as far as she can.
 
@@ -181,12 +180,9 @@ She seems infinitely more vulnerable now. And childish. All the womanly knowledg
 
 She is truly the princess now: it would be treason to harm her, whatever the Queen might have said.
 
-[if seen_alabaster_sundering]
-[[> |Alabaster-Choice-Haven]]  
 [[Press her with questions|End-Alabaster-Mad]]  
 [[Lead her to safety|Alabaster-Choice-Haven]]  
 :: Alabaster-Sundering
-seen_alabaster_sundering: true
 --
 The box begins to smoulder, and then to burn. You hastily drop it, before it singes your fingers.
 
