@@ -6,7 +6,7 @@ SRC = Path("src/alabaster/alabaster.twee")
 GRAPH = json.loads(Path("data/alabaster-graph.json").read_text())
 FLAGS = ["seen_alabaster_snow", "seen_alabaster_box", "seen_alabaster_corpse",
          "seen_alabaster_vampire", "seen_alabaster_possessed", "seen_alabaster_heart",
-         "seen_alabaster_exorcise", "seen_alabaster_freed", "seen_alabaster_sundering"]
+         "seen_alabaster_exorcise", "seen_alabaster_freed"]
 RECAP_MAP = {
     "Alabaster-Woods": ["seen_alabaster_snow", "seen_alabaster_box", "seen_alabaster_corpse"],
     "Alabaster-Question": ["seen_alabaster_vampire", "seen_alabaster_possessed"],

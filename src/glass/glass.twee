@@ -342,9 +342,9 @@ The Prince is silent for a moment, looking at the shoe. 'It's you,' he says. 'It
 
 The old lady turns away, tucking something into her pocket: something glassy and glinting.
 
-[[Accept Theodora as the bride|Theodora-Marriage]]  
+[[Accept Theodora as the bride|End-Theodora-Marriage]]  
 [[Notice the old lady's deception|Theodora-Pocket]]  
-:: Theodora-Marriage
+:: End-Theodora-Marriage
 ![Farewell at dawn](assets/glass/glass-ending.webp)
 
 
