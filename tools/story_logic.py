@@ -46,8 +46,11 @@ def read_story(path: Path) -> Story:
         for line in content.splitlines():
             if line == "[continue]":
                 guard = None
-            elif line.startswith("[if "):
-                guard = re.fullmatch(r"\[if (\w+)\]", line).group(1)
+            elif line.startswith("[") and not line.startswith("[["):
+                match = re.fullmatch(r"\[if (\w+)\]", line)
+                if not match:
+                    raise ValueError(f"{path} / {name}: unsupported modifier {line!r}")
+                guard = match.group(1)
             for link in re.findall(r"\[\[([^\]]+)\]\]", line):
                 label, _, target = link.partition("|")
                 choices.append(Choice(label.strip(), target or label, guard))
@@ -84,12 +87,12 @@ def explore(story: Story):
     return graph
 
 
-def ending_distances(graph):
+def ending_distances(graph, ending=None):
     """Compute shortest distance to an ending for every state that can finish."""
     predecessors = defaultdict(list)
     distances = {}
     for state, edges in graph.items():
-        if state[0].startswith("End-"):
+        if state[0] == ending or (ending is None and state[0].startswith("End-")):
             distances[state] = 0
         for _, successor in edges:
             predecessors[successor].append(state)

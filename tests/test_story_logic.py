@@ -34,3 +34,22 @@ def test_exorcism_leaves_a_visible_safe_choice():
     assert freed
     for edges in freed:
         assert any(choice.label == "Lead her to safety" for choice, _ in edges)
+
+
+def test_indigo_detours_preserve_the_escape_route():
+    graph = explore(read_story(Path("src/indigo/indigo.twee")))
+    escape = ending_distances(graph, ending="End-Indigo-Escape")
+    spoiled = {state for state in graph if state[0] == "End-Indigo-Spoiled"}
+    assert spoiled
+    assert graph.keys() - escape.keys() == spoiled
+
+
+def test_story_logic_rejects_unknown_modifiers(tmp_path):
+    path = tmp_path / "story.twee"
+    path.write_text(
+        ':: StoryTitle\nTest\n:: StoryData\n{"start": "Start"}\n'
+        ':: Start\n--\n[unless ready]\n[[Finish|End-Test]]\n'
+        ':: End-Test\nDone.\n'
+    )
+    with pytest.raises(ValueError, match=r"Start: unsupported modifier"):
+        read_story(path)
