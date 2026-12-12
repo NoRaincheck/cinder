@@ -69,7 +69,7 @@ It was here that you first laid eyes on the Beast: emerging from the State Rooms
 
 The castle proper opens both north and south, and to the east a helical staircase ascends to the roof.
 
-The castle waits for your next move.
+<details><summary>Show hint</summary><p>Visit the rose garden when you are ready to decide whether to stay, confront the Beast, or leave. The rotunda and the staircase are there to explore first.</p></details>
 
 [if seen_bronze_helical_stair]
 *(seen: the helical stair)*
@@ -226,6 +226,7 @@ seen_bronze_beast: true
 
 He plucks the poison vial from your fingers with a delicacy that should be impossible in one his size. 'It was a good thought,' he said. 'But if I could be killed by poison -- or by violence, or starving, or leaping from towers, by drowning or by suffocation or by fire, I assure you, I would have found the way by now. That leaves only yourself as a victim, and I did not bring you here to die.' And so you didn't.
 
+[[Go to the rose garden to decide what to do|Bronze-Rose-Garden]]  
 [[Return to the entrance hall|Bronze-Entrance-Hall]]  
 :: Bronze-Law-Library
 --

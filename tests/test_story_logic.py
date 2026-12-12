@@ -53,3 +53,11 @@ def test_story_logic_rejects_unknown_modifiers(tmp_path):
     )
     with pytest.raises(ValueError, match=r"Start: unsupported modifier"):
         read_story(path)
+
+
+def test_bronze_can_finish_after_meeting_the_beast_without_backtracking():
+    graph = explore(read_story(Path("src/bronze/bronze.twee")))
+    distances = ending_distances(graph)
+    encounters = [distance for (name, _), distance in distances.items() if name == "Bronze-Beast"]
+    assert encounters
+    assert set(encounters) == {3}
